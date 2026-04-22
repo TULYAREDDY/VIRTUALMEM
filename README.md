@@ -17,30 +17,27 @@ Advanced **Virtual Memory Management Simulator** implementing **paging schemes**
 - **CLI Demo**: quick_demo.py.
 ```
 
-**Core Flow:**
+Core Flow:
 1. GUI config → params (policy, files, page_size).
 2. CLI plotter calls simulator.cpp via `python simulator.py`? subprocess.
 3. C++ sim: Parse plist/ptrace, simulate faults, output `processes requests faults`.
 4. Plots + stats → results GUI.
 
-**C++ simulator.cpp Details:**
-- **Headers**: simInput.h (read plist/ptrace), simConstants.h, simClass.h (Process, PageTableEntry, MemoryEntry).
-- **Metrics**: Page faults, timestamps (nanoseconds).
-- **Args**: `replacement paging plist ptrace page_size [print_details]`.
-- **Output**: `num_processes trace_size total_faults [trackers]`.
+C++ simulator.cpp Details:
+- Headers: simInput.h (read plist/ptrace), simConstants.h, simClass.h (Process, PageTableEntry, MemoryEntry).
+- Metrics: Page faults, timestamps (nanoseconds).
+- Args: replacement paging plist ptrace page_size [print_details].
+- Output: num_processes trace_size total_faults [trackers].
 
-## Usage
-
-### Full Run
-```bash
+Usage
+Full Run
 python driver.py
-```
+
 1. Browse `Data/plist.txt`, `ptrace.txt` (or Set Default).
 2. Select policies, page size.
 3. Submit → Processing → Results GUI + `./Plots/plot1.png plot2.png`.
 
-### Quick Demo
-```bash
+Quick Demo
 python quick_demo.py
 ```
 
